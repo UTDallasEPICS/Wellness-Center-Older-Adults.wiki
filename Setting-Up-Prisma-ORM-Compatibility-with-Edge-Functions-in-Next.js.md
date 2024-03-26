@@ -14,8 +14,29 @@ A Next.js Edge Function is a function which runs utilizing the Next.js Edge Runt
 # Prerequisites
 Before beginning the setup, a few perquisites need to be satisfied. First, make sure your Prisma imports are all up to date (THIS IS IMPORTANT). this can be done by running `npm update` or `yarn update` (depending on the package manager you are using). Next, we will need to install a few additional packages which are required to serve as an adapter for Prisma so that it can operate in the Edge Runtime:
 
-`npm install @prisma/adapter-neon`
-`npm install @neondatabase/serverless`
+```
+npm install @prisma/adapter-neon
+npm install @neondatabase/serverless
+```
+
+In your schema.prisma file, the generator and db should be updated to the following:
+
+```
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_PRISMA_URL")
+}
+```
+
+NOTE: Make sure to change your database URL environment variable name to POSTGRES_PRISMA_URL in your .env file. The variable must be this name, as naming it something else leads to complications due to the influence of Vercel's naming conventions on Next.js itself.
+
+
 
 
 

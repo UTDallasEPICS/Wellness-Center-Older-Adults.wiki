@@ -68,7 +68,7 @@ const nextConfig = {
 module.exports = nextConfig
 ```
 
-### Add WebSocket Creation to docker-compose
+### Add WebSocket Creation to docker-compose.yml
 Additionally, you will have to add a WebSocket container to your `docker-compose.yml`. Add the following section to your docker-compose:
 
 ```yml

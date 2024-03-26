@@ -12,3 +12,10 @@ A Next.js Edge Function is a function which runs utilizing the Next.js Edge Runt
 [Edge Runtime API](https://nextjs.org/docs/pages/api-reference/edge)
 
 # Prerequisites
+Before beginning the setup, a few perquisites need to be satisfied. First, make sure your Prisma imports are all up to date (THIS IS IMPORTANT). this can be done by running `npm update` or `yarn update` (depending on the package manager you are using). Next, we will need to install a few additional packages which are required to serve as an adapter for Prisma so that it can operate in the Edge Runtime:
+
+`npm install @prisma/adapter-neon`
+`npm install @neondatabase/serverless`
+
+
+

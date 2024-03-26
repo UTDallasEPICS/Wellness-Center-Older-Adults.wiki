@@ -7,7 +7,7 @@ Prisma ORM is an open-source relational mapping tool which is often used by Next
 [Getting Started with Prisma](https://www.prisma.io/docs/getting-started)
 
 ## What is a Next.js Edge Function?
-A Next.js Edge Function is a function which runs utilizing the Next.js Edge Runtime. For this setup, all that is needed to be known about the Edge Runtime is that it is a lightweight version of the Next.js API which cannot make TCP requests and cannot preform I/O operations. If you want to read more about Edge Functions and their exact capabilities, you can check out their documentation at the link below:
+A Next.js Edge Function is a function which runs utilizing the Next.js Edge Runtime. For this setup, all that is needed to be known about the Edge Runtime is that it is a lightweight version of the Next.js API which cannot make TCP requests and cannot perform I/O operations. If you want to read more about Edge Functions and their exact capabilities, you can check out their documentation at the link below:
 
 [Edge Runtime API](https://nextjs.org/docs/pages/api-reference/edge)
 

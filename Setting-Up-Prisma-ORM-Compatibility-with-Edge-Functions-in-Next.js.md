@@ -98,7 +98,7 @@ volumes:
     driver: local
 ```
 
-NOTE: If your database isn't hosted on port 5432, you will have to change the `command: "0.0.0.0:6432 db:5432"` port to match your database port.
+NOTE: If your database isn't hosted on port 5432, or your database service isn't named "db", you will have to change the `command: "0.0.0.0:6432 db:5432"` db:port to match your database name and/or port.
 
 After all these components have been added, you can now run `npx prisma init`. If you have already run this command in the past or have no prior database migrations, you must run `npx prisma migrate dev --name init`. (If you do not have a migrations directory, you do not have any prior migrations).
 

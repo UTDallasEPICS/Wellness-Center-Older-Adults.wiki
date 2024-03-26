@@ -123,7 +123,7 @@ const client = new PrismaClient({ adapter });
 
 Neon is the database driver which Prisma uses to build their adapter for the Edge Runtime. In order for Neon to function, it requires a few configurations which we need to provide. Each configuration property is detailed below:
 
-`fetchEndpoint: URL`: set the server endpoint to be sent queries via http fetch (just in case)
+`fetchEndpoint: URL`: set the server endpoint to be sent queries via http fetch (just in case).
 
 `useSecureWebSocket: boolean`: dictates whether the WebSocket should allow http:// connections.
 

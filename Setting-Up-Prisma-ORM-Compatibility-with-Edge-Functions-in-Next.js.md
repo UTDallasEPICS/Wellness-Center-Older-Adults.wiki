@@ -103,3 +103,18 @@ NOTE: If your database isn't hosted on port 5432, you will have to change the `c
 After all these components have been added, you can now run `npx prisma init`. If you have already run this command in the past or have no prior database migrations, you must run `npx prisma migrate dev --name init`. (If you do not have a migrations directory, you do not have any prior migrations).
 
 You are now ready to setup and configure Prisma!
+
+# Setting up and Configuring Prisma
+Now that all the dependencies are out of the way, lets get into how to actually use Prisma in the Edge Runtime. In your function operating in the scope of the Edge Runtime, add the following code before your function declaration:
+
+```ts
+const localDatabasePort = 6432;
+const localDatabaseHost = 'localhost';
+neonConfig.fetchEndpoint = `http://${localDatabaseHost}:${localDatabasePort}`;
+neonConfig.useSecureWebSocket = false; // SET TO TRUE IN PROD
+neonConfig.pipelineConnect = false;
+neonConfig.wsProxy = 'localhost:6432';
+const neon = new Pool({ connectionString: process.env.POSTGRES_PRISMA_URL });
+const adapter = new PrismaNeon(neon);
+const client = new PrismaClient({ adapter });
+```

@@ -21,7 +21,8 @@ npm install @neondatabase/serverless
 
 In your schema.prisma file, the generator and db should be updated to the following:
 
-```
+```prisma
+// schema.prisma
 generator client {
   provider = "prisma-client-js"
   previewFeatures = ["driverAdapters"]
@@ -36,6 +37,35 @@ datasource db {
 
 NOTE: Make sure to change your database URL environment variable name to POSTGRES_PRISMA_URL in your .env file. The variable must be this name, as naming it something else leads to complications due to the influence of Vercel's naming conventions on Next.js itself.
 
+Next, you need to add a script to your `package.json` file:
+
+```json
+// package.json
+{
+  // ...
+  "scripts": {
+    // ...
+    "postinstall": "prisma generate"
+  }
+}
+```
+
+You will also need to enable WebAssembly 5 in your `next.config.js`. Add the following section to the config:
+
+```js
+// next.config.js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // ...
+  webpack(config) {
+    config.experiments ??= {}
+    config.experiments.asyncWebAssembly = true
+
+    return config
+  }
+}
+module.exports = nextConfig
+```
 
 
 

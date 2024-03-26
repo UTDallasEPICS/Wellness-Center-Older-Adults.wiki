@@ -69,7 +69,7 @@ module.exports = nextConfig
 
 Additionally, you will have to add a WebSocket container to your `docker-compose.yml`. Add the following section to your docker-compose:
 
-``yml
+```yml
 # docker-compose.yml
 # ...
 

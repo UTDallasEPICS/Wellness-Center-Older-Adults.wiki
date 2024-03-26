@@ -130,3 +130,13 @@ Neon is the database driver which Prisma uses to build their adapter for the Edg
 `pipelineConnect: "password" | false`: To speed up connection times, the driver will pipeline the first three messages to the database. You can try to set this setting to your database password, but if it doesn't work, just set it to false.
 
 `wsProxy: string`: set the server endpoint to be sent queries via the WebSocket.
+
+If you would like to view documentation on the full list of neonConfig properties, you can find this documentation in the link below:
+
+[Neon Serverless Config Properties](https://github.com/neondatabase/serverless/blob/main/CONFIG.md)
+
+You should now be able to query Prisma as you normally would in any other function! If you would like to see an example of this implementation, it can be found here:
+
+[Demo of Prisma in a Next.js Edge Function](https://github.com/prisma/nextjs-edge-functions/tree/main)
+
+NOTE: Neon was not configured in this example, as the platform to which they are deploying their code takes care of this on their behalf.

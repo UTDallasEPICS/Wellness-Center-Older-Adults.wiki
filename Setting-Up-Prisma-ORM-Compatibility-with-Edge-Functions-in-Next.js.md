@@ -1,5 +1,5 @@
 # Introduction
-In this page, we will discuss how to setup Prisma ORM to be compatible with Next.js functions running in the Edge runtime (such as middleware.ts). Before we get started, we will provide definitions for some terminology and outline the individual components involved with this setup.
+In this page, we will discuss how to setup Prisma ORM to be compatible with Next.js functions running in the Edge runtime (such as middleware.ts). Before we get started, we will provide definitions for some terminology needed for the setup, and then outline the individual components involved with this setup.
 
 ## What is Prisma ORM?
 Prisma ORM is an open-source relational mapping tool which is often used by Next.js projects managed by UTDesign EPICS. Its capabilities are extensive, including the ability to construct a database schema, create and drop database tables, query a database, and remove entries from a database. In this wiki, no knowledge of how to use Prisma ORM will be required beyond knowing how to initialize the client. Also, keep in mind that whenever this page refers to 'Prisma', it is referring specifically to the ORM, not other Prisma services such as Accelerate or Pulse. If you want to read more about Prisma, you can check out their documentation at the link below:
@@ -7,4 +7,8 @@ Prisma ORM is an open-source relational mapping tool which is often used by Next
 [Getting Started with Prisma](https://www.prisma.io/docs/getting-started)
 
 ## What is an Edge Function?
-A Next.js Edge Function is a function which runs utilizing the Next.js Edge Runtime. For this setup, all that is needed to be known about the Edge Runtime is that it is a lightweight version of the Next API which cannot make TCP requests and cannot preform I/O operations.
+A Next.js Edge Function is a function which runs utilizing the Next.js Edge Runtime. For this setup, all that is needed to be known about the Edge Runtime is that it is a lightweight version of the Next API which cannot make TCP requests and cannot preform I/O operations. If you want to read more about Edge Functions and their exact capabilities, you can check out their documentation at the link below:
+
+[Edge Runtime API](https://nextjs.org/docs/pages/api-reference/edge)
+
+# Prerequisites

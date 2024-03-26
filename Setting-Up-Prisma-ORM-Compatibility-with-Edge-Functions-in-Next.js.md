@@ -67,6 +67,33 @@ const nextConfig = {
 module.exports = nextConfig
 ```
 
+Additionally, you will have to add a WebSocket container to your `docker-compose.yml`. Add the following section to your docker-compose:
 
+``yml
+# docker-compose.yml
+# ...
+
+services:
+  # ...
+  # ...
+  websockify:
+    image: kamehb/websockify
+    restart: unless-stopped
+    command: "0.0.0.0:6432 db:5432"
+    ports:
+      - "6432:6432"
+    depends_on:
+      - db
+    volumes:
+      - websockify-data:/opt/websockify/data
+      - websockify-config:/opt/websockify/config
+
+volumes:
+  # ...
+  websockify-data:
+    driver: local
+  websockify-config:
+    driver: local
+```
 
 

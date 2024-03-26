@@ -120,7 +120,7 @@ const client = new PrismaClient({ adapter });
 
 // public async ...
 ```
-
+### Neon Config Options
 Neon is the database driver which Prisma uses to build their adapter for the Edge Runtime. In order for Neon to function, it requires a few configurations which we need to provide. Each configuration property is detailed below:
 
 `fetchEndpoint: URL`: set the server endpoint to be sent queries via http fetch (just in case).
@@ -135,6 +135,7 @@ If you would like to view documentation on the full list of neonConfig propertie
 
 [Neon Serverless Config Properties](https://github.com/neondatabase/serverless/blob/main/CONFIG.md)
 
+### Final Notes
 You should now be able to query Prisma as you normally would in any other function! If you would like to see an example of this implementation, it can be found here:
 
 [Demo of Prisma in a Next.js Edge Function](https://github.com/prisma/nextjs-edge-functions/tree/main)

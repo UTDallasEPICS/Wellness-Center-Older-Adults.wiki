@@ -18,7 +18,7 @@ Before beginning the setup, a few perquisites need to be satisfied. First, make 
 npm install @prisma/adapter-neon
 npm install @neondatabase/serverless
 ```
-
+### Prisma Schema
 In your schema.prisma file, the generator and db should be updated to the following:
 
 ```prisma
@@ -37,6 +37,7 @@ datasource db {
 
 NOTE: Make sure to change your database URL environment variable name to POSTGRES_PRISMA_URL in your .env file. The variable must be this name, as naming it something else leads to complications due to the influence of Vercel's naming conventions on Next.js itself.
 
+### Package Scripts
 Next, you need to add a script to your `package.json` file:
 
 ```json
@@ -49,7 +50,7 @@ Next, you need to add a script to your `package.json` file:
   }
 }
 ```
-
+### Enable WebAssembly
 You will also need to enable WebAssembly 5 in your `next.config.js`. Add the following section to the config:
 
 ```js
@@ -67,6 +68,7 @@ const nextConfig = {
 module.exports = nextConfig
 ```
 
+### Add WebSocket Creation to docker-compose
 Additionally, you will have to add a WebSocket container to your `docker-compose.yml`. Add the following section to your docker-compose:
 
 ```yml

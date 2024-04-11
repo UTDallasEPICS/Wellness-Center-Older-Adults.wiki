@@ -24,5 +24,8 @@ Employee
 - Enters all the rides into the system
 - Collects location and personal information from clients
 
+# The Wiki
+This wiki can be used to find documentation about specific components within the codebase that may be confusing or difficult to understand initially. If you ever contribute something that you believe would need a wiki page, you can also add to this wiki or edit it anytime! In fact, this is encouraged: any attempt at code documentation is almost always better than having none.
+
 # Additional Notes
 If this is your first time pulling this repository, make sure to follow the README.md file in order to build and run the project. Ready to get started? You can view your first tasks on the project board under the Projects section of the Repository. Make sure you have a basic understanding of what Agile is, and how the Sprint system works!

@@ -6,6 +6,7 @@ The purpose of this web application is to create a management system for the vol
 
 # Roles
 Roles of users who will be using this application:
+
 Transport Volunteer
 
 - Chooses a ride from the available rides listed

@@ -64,4 +64,20 @@ There are a few problems regarding the design of the user tables and their keys:
 
 # Proposed Solution 
 
-TBD 
+We will keep the foreign key structures as well as the Customer table.  
+ 
+1. The foreign key allows for more forms of data aggregation, such as pulling all rides for a certain customer using foreign keys. 
+
+2. It will be easier to remove the customer table in the future if it is not needed than adding it the future. 
+
+# New Stories
+
+1. Restructure the ride APIs to use foreign keys.
+
+2. Reformat any add forms to have the proper fields matching the changed class models.
+
+3. Change the routes of the ride APIs to be stored unanimously undr a /rides/* route.
+
+4. Add `zipcode` field to the customer table.
+
+5. Add volunteers, employes, admin table and remove users table. Make sure user authentication does not break because of this.

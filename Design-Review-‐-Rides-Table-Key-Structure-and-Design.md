@@ -48,7 +48,7 @@ There are a few problems regarding the design of the user tables and their keys:
 
 - May add necessity for multiple foreign keys inside of other tables in the future. 
 
-## Foreign Key usage  
+## Foreign Key Usage  
 
 ### Pros 
 

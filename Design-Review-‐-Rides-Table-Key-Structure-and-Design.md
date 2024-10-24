@@ -14,53 +14,53 @@ There are a few problems regarding the design of the user tables and their keys:
 
 ### Pros 
 
-Simple schema makes it easier to manage a single table for all user types. 
+- Simple schema makes it easier to manage a single table for all user types. 
 
-Easier Role Management because all of users would be stored in one table making it easier to assign roles. 
+- Easier Role Management because all of users would be stored in one table making it easier to assign roles. 
 
-Simple queries because of the single table structure. 
+- Simple queries because of the single table structure. 
 
 ### Cons 
 
-Scalability would be a problem because when more data points are added it would make it difficult and inefficient to search through the singular table. 
+- Scalability would be a problem because when more data points are added it would make it difficult and inefficient to search through the singular table. 
 
-Volunteers and Employees would have the same level of permissions (though could possibly be offset by having a field marking whether the user has admin/employee permissions, a role key). 
+- Volunteers and Employees would have the same level of permissions (though could possibly be offset by having a field marking whether the user has admin/employee permissions, a role key). 
 
-If we want to change the schema of just employees or volunteers, we will have to change the entire table  
+- If we want to change the schema of just employees or volunteers, we will have to change the entire table  
 
-Users with different roles may have fields irrelevant to them (e.g., an Admin might have fields meant for a Volunteer). 
+- Users with different roles may have fields irrelevant to them (e.g., an Admin might have fields meant for a Volunteer). 
 
 ## Split tables for Admin, Employee, and Volunteer 
 
 ### Pros 
 
-Each table can have role-specific fields. 
+- Each table can have role-specific fields. 
 
-Role-specific queries will be more straightforward since they work on their dedicated tables. 
+- Role-specific queries will be more straightforward since they work on their dedicated tables. 
 
-Would separate permissions for Admin, Employee, and Volunteer  
+- Would separate permissions for Admin, Employee, and Volunteer  
 
-Better Scalability 
+- Better Scalability 
 
 ### Cons 
 
-May break database into multiple tables unnecessarily. 
+- May break database into multiple tables unnecessarily. 
 
-May add necessity for multiple foreign keys inside of other tables in the future. 
+- May add necessity for multiple foreign keys inside of other tables in the future. 
 
 ## Foreign Key usage  
 
 ### Pros 
 
-Easier and more efficient data retrieval because the foreign key columns are indexed so getting to an index is much faster than having to traverse through all the columns. 
+- Easier and more efficient data retrieval because the foreign key columns are indexed so getting to an index is much faster than having to traverse through all the columns. 
 
-Better structure/organization. 
+- Better structure/organization. 
 
 ### Cons 
 
-Requiring foreign keys will make the schema more complex especially if we have to split the tables into 3. 
+- Requiring foreign keys will make the schema more complex especially if we have to split the tables into 3. 
 
-Increased complexity in adding rows to the database as having foreign keys will require us to fetch rows from other tables.  
+- Increased complexity in adding rows to the database as having foreign keys will require us to fetch rows from other tables.  
 
 # Proposed Solution 
 

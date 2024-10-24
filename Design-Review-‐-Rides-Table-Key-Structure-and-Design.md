@@ -30,7 +30,7 @@ There are a few problems regarding the design of the user tables and their keys:
 
 - Users with different roles may have fields irrelevant to them (e.g., an Admin might have fields meant for a Volunteer). 
 
-## Split tables for Admin, Employee, and Volunteer 
+## Split Tables for Admin, Employee, and Volunteer 
 
 ### Pros 
 

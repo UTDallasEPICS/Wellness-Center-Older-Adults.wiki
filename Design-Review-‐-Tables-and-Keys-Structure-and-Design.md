@@ -80,4 +80,8 @@ We will keep the foreign key structures as well as the Customer table.
 
 4. Add `zipcode` field to the customer table.
 
-5. Add volunteers, employes, admin table and remove users table. Make sure user authentication does not break because of this.
+5. Add volunteers, employees, admin table and remove users table. Make sure user authentication does not break because of this.
+
+
+Created by: Rithwik Chittineni
+Contributors: Arif Nizami, Calvin Van, Atreya Ghosh, Aaryaa Moharir

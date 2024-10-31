@@ -76,7 +76,7 @@ We will keep the foreign key structures as well as the Customer table.
 
 2. Reformat any add forms to have the proper fields matching the changed class models.
 
-3. Change the routes of the ride APIs to be stored unanimously undr a /rides/* route.
+3. Change the routes of the ride APIs to be stored unanimously under a /rides/* route.
 
 4. Add `zipcode` field to the customer table.
 

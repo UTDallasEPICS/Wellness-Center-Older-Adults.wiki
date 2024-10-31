@@ -68,5 +68,4 @@ The database structure supports easy scalability, allowing additional features t
 
 ![image](https://github.com/user-attachments/assets/0ef90285-4eca-40b5-9ec4-1b3d99293c35)
 
-
-[View File on Google Drive](https://drive.google.com/file/d/11job_5jSgcdyhUyrML29euhwMmAsOyYK/view?usp=sharing)
+Created by: Anish Kothuri, Aarya Moharir

@@ -84,4 +84,5 @@ We will keep the foreign key structures as well as the Customer table.
 
 
 Created by: Rithwik Chittineni
+
 Contributors: Arif Nizami, Calvin Van, Atreya Ghosh, Aaryaa Moharir

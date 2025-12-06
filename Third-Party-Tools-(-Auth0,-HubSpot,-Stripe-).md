@@ -1,4 +1,4 @@
-# 🔒 Auth0 Authentication and Authorization Overview
+# Auth0 Authentication and Authorization Overview
 
 ## What is Auth0 and Why Do We Use It?
 Auth0 is a tool that helps developers manage user authentication and authorization without building a secure system from scratch. It:

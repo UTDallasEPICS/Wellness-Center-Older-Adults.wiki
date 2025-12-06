@@ -76,3 +76,59 @@ The app checks if a user is logged in by validating their session token, which i
 The app looks for the session token (cvtoken) stored in a secure cookie to determine if the user is authenticated.
 
 ### 4. Handling Callbacks from Auth0
+Auth0 redirects users back to the app after login or logout. The app handles these redirects through callback routes to manage the session token.
+
+### Code
+```export async function POST(request, { params }) {
+  if (auth0 === 'callback') {
+    const requestBody = await request.text(); // Parse the request data
+    const formData = new URLSearchParams(requestBody); // Extract form data
+    const id_token = formData.get('id_token'); // Get the token
+    const maxAge = 60 * 60 * 24; // Set cookie expiry to 1 day
+    const ret = NextResponse.redirect('http://localhost:3000/dashboardEmployee'); // Redirect after login
+    ret.cookies.set({
+      name: 'cvtoken',
+      value: `${id_token}`,
+      httpOnly: true,
+      path: '/',
+      maxAge: maxAge,
+      secure: false, // Must be `true` in production
+    });
+    return ret;
+  }
+}
+```
+Login Callback: Extracts the id_token from Auth0’s response, validates the included nonce, and stores the token in the secure cvtoken cookie for session persistence.
+
+### 5. Nonces and Security
+Nonces are random strings generated for each login or logout request to ensure the request cannot be replayed or manipulated.
+
+### Code
+```export const verifyNonce = (nonce) => {
+  if (state[nonce]) {  // Check if the nonce exists
+    delete state[nonce]; // Remove the nonce after use
+    return true; // It's valid
+  }
+  return false; // Invalid nonce
+};
+```
+#### Why Nonces Matter?
+They protect against replay attacks by ensuring every authentication response is unique. After a nonce is used and verified (e.g., during the callback), it is deleted from storage to prevent reuse.
+
+## Specific Routes for Login and Logout
+### Login Route: /auth0/login
+This route initiates the login process by redirecting the user to Auth0.
+- What Happens? The app generates a login URL using the loginRedirectUrl function and redirects the user to Auth0.
+- Purpose: To initiate authentication and securely handle user login via Auth0.
+Route: Callback
+
+## Login
+- Path: /auth0/callback
+- What Happens: Auth0 redirects the user here after successful login. The app verifies the token and stores it in a secure cookie.
+
+## Logout
+- Path: /auth/logout-complete
+- What Happens: Auth0 redirects the user here after successful logout. The app cleans up session data and redirects the user to the final post-logout page.
+
+## Purpose
+The callback routes are the intermediary between Auth0 and your application, handling secure token storage and session management after authentication events.

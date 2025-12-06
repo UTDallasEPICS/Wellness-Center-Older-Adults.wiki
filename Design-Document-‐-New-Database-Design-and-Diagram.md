@@ -1,3 +1,5 @@
+
+<img width="770" height="584" alt="Screenshot 2025-12-06 150342" src="https://github.com/user-attachments/assets/ea2bf8fb-76e3-475f-8b93-1035f59fa55d" />
 # Database Design and ER Diagram for Rideshare Application
 
 This documentation provides a comprehensive overview of the current database design for the Rideshare Application, based on the schema.prisma file, including key models, relationships, and primary and foreign key constraints. The database is structured to facilitate efficient management of users, customers, volunteers, and rides, supporting seamless operation and data integrity across the platform. The Entity-Relationship (ER) Diagram visually represents the relationships between models, showing how the core entities interact with each other. Key models include User, Customer, VolunteerInfo, Address, and Ride, each with designated fields and references to ensure consistency in data handling and ride management.

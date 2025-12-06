@@ -37,5 +37,6 @@ export const loginRedirectUrl = () => {
   
   return `${ISSUER_BASEURL}authorize?response_type=id_token&response_mode=form_post&client_id=${CLIENTID}&scope=openid%20email&redirect_uri=${encodeURIComponent(BASEURL + 'api/auth/callback')}&nonce=${genState()}`;
 };
+```
 
 dfsdfsd

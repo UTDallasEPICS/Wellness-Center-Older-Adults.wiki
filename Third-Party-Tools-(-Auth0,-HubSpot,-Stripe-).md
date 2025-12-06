@@ -38,5 +38,41 @@ export const loginRedirectUrl = () => {
   return `${ISSUER_BASEURL}authorize?response_type=id_token&response_mode=form_post&client_id=${CLIENTID}&scope=openid%20email&redirect_uri=${encodeURIComponent(BASEURL + 'api/auth/callback')}&nonce=${genState()}`;
 };
 ```
+#### Explanation
+This function generates the login URL, securely redirecting the user to Auth0. The use of response_type=id_token signifies an authentication request, and the inclusion of nonce is a critical security measure.
 
-dfsdfsd
+### 2. Logout Process
+
+#### When a user logs out:
+- The app generates a logout URL using the user's current session token.
+- The user is logged out from both the app and Auth0 (Single Logout).]-
+- After logout, the user is redirected to a specific page (e.g., the homepage).
+
+### Code
+```export const logoutRedirectUrl = (id_token) => {
+  const ISSUER_BASEURL = process.env.AUTH0_ISSUER_BASE_URL; // Auth0 domain
+  const BASEURL = process.env.AUTH0_BASE_URL;              // App's base URL
+  
+  return `${ISSUER_BASEURL}oidc/logout?id_token_hint=${id_token}&post_logout_redirect_uri=${encodeURIComponent(BASEURL + 'api/auth/logout-complete')}&nonce=${genState()}`;
+};
+```
+
+#### Details of the Logout Process
+- The logout URL sends: - id_token_hint: The user's token, which helps Auth0 identify and end the specific session. - post_logout_redirect_uri: Specifies where to send the user after Auth0 completes the logout.
+
+### 3. Session Management
+The app checks if a user is logged in by validating their session token, which is stored in a cookie.
+
+### Code
+```export async function GET(request, { params }) {
+  if (auth0 === 'session') {
+    const cookieStore = cookies();
+    const id_token = cookieStore.get('cvtoken')?.value; // Fetch the token from cookies
+    const isAuthenticated = !!id_token && id_token.trim() !== ''; // Check if the token is valid
+    return NextResponse.json({ isAuthenticated }); // Return authentication status
+  }
+}
+```
+The app looks for the session token (cvtoken) stored in a secure cookie to determine if the user is authenticated.
+
+### 4. Handling Callbacks from Auth0

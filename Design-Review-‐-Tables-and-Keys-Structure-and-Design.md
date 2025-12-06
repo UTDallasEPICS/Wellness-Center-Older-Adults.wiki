@@ -4,7 +4,7 @@ This document reviews the initial design challenges and documents the final arch
 
 # Current Implemented Solution Overview
 
-## During development, we adopted a hybrid approach that resolved many of the design conflicts presented below:
+During development, we adopted a hybrid approach that resolved many of the design conflicts presented below:
 
 - **User Management**: We maintained a single User model for all platform users (Admin, Employee, Volunteer), using a separate VolunteerInfo model for role-specific data. This simplifies authentication while providing the necessary structure for volunteer data.
 

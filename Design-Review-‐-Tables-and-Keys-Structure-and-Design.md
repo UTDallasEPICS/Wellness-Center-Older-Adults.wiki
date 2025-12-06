@@ -17,11 +17,11 @@ This document reviews the initial design challenges and documents the final arch
 We initially faced three core design problems; here is how the implemented Prisma schema addresses them:
 
 ## User Model
-| Initial Problem                                      | Design Conflict Review                         | Final Resolution (Implemented)  |
-|---------------------------                          |-------------------------------------------------------------------------------|---------------------------------|
-| **User Table Structure (Single vs. Split Tables)**                    |Should all roles (Admin, Employee, Volunteer) be in one table, or split into separate tables?                                               |
-| **Foreign Key Usage (Retrieval vs. Complexity)**                 | Should we use Foreign Keys for relationships like customerID on the Ride model?                                       |
-| **Customer Data Completeness**   | The original design lacked crucial address fields like zipCode.    |
+| Initial Problem| Design Conflict Review| Final Resolution (Implemented) |
+|---------------------------|---------------------------|---------------------------------|
+| **User Table Structure (Single vs. Split Tables)**|Should all roles (Admin, Employee, Volunteer) be in one table, or split into separate tables?                                               |
+| **Foreign Key Usage (Retrieval vs. Complexity)**| Should we use Foreign Keys for relationships like customerID on the Ride model?                                       |
+| **Customer Data Completeness**| The original design lacked crucial address fields like zipCode.    |
 
 Created by: Rithwik Chittineni
 

@@ -23,6 +23,16 @@ We initially faced three core design problems; here is how the implemented Prism
 | **Foreign Key Usage (Retrieval vs. Complexity)**| Should we use Foreign Keys for relationships like customerID on the Ride model? |Yes, Foreign Keys are used. We utilize Prisma's ORM to manage these relationships. This guarantees data integrity, simplifies efficient querying, and supports data aggregation (e.g., pulling all rides for a specific customer).|
 | **Customer Data Completeness**| The original design lacked crucial address fields like zipCode.|Resolved by Address Model. We introduced a separate Address model linked to the Customer model, allowing us to store complete location data (street, city, postalCode).|
 
-Created by: Rithwik Chittineni
+# Rationale for Final Decisions
+
+The final implemented structure offers the following benefits, which outweighed the complexity of the old design:
+
+| Implemented Feature| Description                                                               |
+|--------------------|---------------------------------------------------------------------------|
+| **Single User Model**             | Simplicity & Role Management: Authentication using Auth0 is clean, and assigning roles (role field) is straightforward.|
+| **Dedicated VolunteerInfo Model**         | Role-Specific Fields: Provides a clean way to add volunteer-only fields (e.g., status) without adding irrelevant fields to Admin/Employee records. |
+| **Prisma/Foreign Keys**         | Efficient Data Retrieval: Using Foreign Keys via Prisma makes queries for related data (e.g., fetching a customer's name and address linked to a ride) fast and reliable. |
+
+Created by: Rithwik Chittineni, Deethya Janjanam
 
 Contributors: Arif Nizami, Calvin Van, Atreya Ghosh, Aaryaa Moharir

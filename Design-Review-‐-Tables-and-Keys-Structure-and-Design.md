@@ -19,9 +19,9 @@ We initially faced three core design problems; here is how the implemented Prism
 ## User Model
 | Initial Problem| Design Conflict Review| Final Resolution (Implemented) |
 |---------------------------|---------------------------|---------------------------------|
-| **User Table Structure (Single vs. Split Tables)**|Should all roles (Admin, Employee, Volunteer) be in one table, or split into separate tables?                                               |
-| **Foreign Key Usage (Retrieval vs. Complexity)**| Should we use Foreign Keys for relationships like customerID on the Ride model?                                       |
-| **Customer Data Completeness**| The original design lacked crucial address fields like zipCode.    |
+| **User Table Structure (Single vs. Split Tables)**|Should all roles (Admin, Employee, Volunteer) be in one table, or split into separate tables?| Single User Model with VolunteerInfo Model. This approach provides a simple authentication base (User model) while separating volunteer-specific data (status, hours) into the 1:1 linked VolunteerInfo model, providing role-specific fields without splitting the core user base.|
+| **Foreign Key Usage (Retrieval vs. Complexity)**| Should we use Foreign Keys for relationships like customerID on the Ride model? |Yes, Foreign Keys are used. We utilize Prisma's ORM to manage these relationships. This guarantees data integrity, simplifies efficient querying, and supports data aggregation (e.g., pulling all rides for a specific customer).|
+| **Customer Data Completeness**| The original design lacked crucial address fields like zipCode.|Resolved by Address Model. We introduced a separate Address model linked to the Customer model, allowing us to store complete location data (street, city, postalCode).|
 
 Created by: Rithwik Chittineni
 

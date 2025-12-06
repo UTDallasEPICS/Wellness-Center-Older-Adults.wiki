@@ -1,4 +1,4 @@
-# 💻 Prisma ORM Setup (Node.js/SQLite)
+# Prisma ORM Setup (Node.js/SQLite)
 
 ## Introduction
 
@@ -28,4 +28,4 @@ generator client {
 datasource db {
   provider = "sqlite" // Correctly set to SQLite
   url      = env("DATABASE_URL") // Points to the local .db file path (e.g., file:./mydb.db)
-}```
+}
